@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hmpy-sign"
+dynamic = ["version"]
+description = "Sign native Python libraries (.so) so HarmonyOS PC can load them"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX",
+    "Environment :: Console",
+]
+
+[project.scripts]
+hmpy-sign = "hmpy_sign.__main__:main"
+hmpy-pip = "hmpy_sign.pip_wrapper:main"
+
+[tool.setuptools]
+packages = ["hmpy_sign"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hmpy_sign.__version__" }
